@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>启鸣清北领航员</title>
+  <link rel="stylesheet" href="student.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <button class="back-btn" onclick="location.href='index.html'" title="返回">‹</button>
+      <span class="top-bar-title">启鸣清北领航员</span>
+      <button class="refresh-btn" title="刷新" onclick="location.reload()">↻</button>
+    </div>
+    <div class="top-bar-right">
+      <button class="new-chat-btn" onclick="startNewChat()">
+        <span style="font-size:16px;line-height:1">+</span> 新对话
+      </button>
+    </div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="main-layout">
+
+    <!-- 侧边栏：历史记录 -->
+    <div class="sidebar">
+      <div class="sidebar-section-label">最近对话</div>
+      <div id="sidebar-empty" class="sidebar-empty">暂无对话记录</div>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- 聊天区域 -->
+    <div class="chat-area">
+
+      <!-- 欢迎首页 -->
+      <div class="welcome-screen" id="welcome-screen" style="display:flex;">
+        <div class="welcome-headline">
+          😄 我能规划复习方案，讲解压轴题，<span class="highlight">有什么想问？</span>
+        </div>
+        <div class="welcome-sub">清北智能体｜你可以把我当成"高考提分教练"</div>
+
+        <!-- 快捷按钮 -->
+        <div class="quick-btns">
+          <button class="quick-btn purple" onclick="sendQuickMessage('请帮我生成元素周期表的重点知识总结')">
+            ⊞ 元素周期表
+          </button>
+          <button class="quick-btn orange" onclick="sendQuickMessage('请梳理中国近现代史重要纪年事件')">
+            ⏱ 中国历史纪要
+          </button>
+          <button class="quick-btn green" onclick="sendQuickMessage('请给我一份高考数学思维导图框架')">
+            ✦ 高考思维脑图
+          </button>
+          <button class="quick-btn teal" onclick="sendQuickMessage('请推荐AI辅助学习的高效方法')">
+            ▣ AI 电子教材
+          </button>
+        </div>
+
+        <!-- 能力介绍 -->
+        <div class="intro-card">
+          <div class="intro-card-title">我能帮你做什么 <span>？</span></div>
+          <div class="intro-items">
+            <div class="intro-item">
+              <div class="intro-dot">👉</div>
+              <span><strong>压轴题拆解：</strong>分步讲清思路，给"拿基础分 → 冲高分"的做题模板</span>
+            </div>
+            <div class="intro-item">
+              <div class="intro-dot">👉</div>
+              <span><strong>错题复盘：</strong>判断你错在哪（审题 / 方法 / 计算 / 表达），给纠错清单 + 同类训练</span>
+            </div>
+            <div class="intro-item">
+              <div class="intro-dot">👉</div>
+              <span><strong>命题规律 & 备考策略：</strong>告诉你高频考点、常见设问、得分点怎么抓</span>
+            </div>
+            <div class="intro-item">
+              <div class="intro-dot">👉</div>
+              <span><strong>个性化复习计划：</strong>按你的目标与进度，生成可执行的周计划 / 日任务 + 完成标准</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 对话消息列表 -->
+      <div class="messages-screen" id="messages-screen">
+        <div id="messages"></div>
+      </div>
+
+      <!-- 输入区 -->
+      <div class="input-area">
+        <div class="input-box">
+          <textarea
+            id="input-textarea"
+            placeholder="输入问题，发送 [Enter] / 换行 [Shift+Enter]"
+            rows="1"
+          ></textarea>
+          <button class="send-btn" id="send-btn" title="发送">
+            ➤
+          </button>
+        </div>
+        <div class="input-hint">AI 回答仅供参考，重要内容请结合教材验证</div>
+      </div>
+
+    </div><!-- /chat-area -->
+  </div><!-- /main-layout -->
+
+  <script src="student.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>启鸣 AI 教学平台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple: #6B5EFF;
+      --purple-light: #8B7FFF;
+      --purple-bg: #EEF0FF;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: rgba(107,94,255,0.12);
+    }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #dce8fd 0%, #e8f0fe 40%, #eef0ff 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .logo-area {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--purple);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+    }
+    .logo-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .logo-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 560px;
+      width: 100%;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(107,94,255,0.12);
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 2px;
+    }
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--purple);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .card-arrow {
+      font-size: 18px;
+      color: var(--purple);
+      margin-top: 4px;
+    }
+    .card.student { border-color: rgba(107,94,255,0.2); }
+    .card.teacher { border-color: rgba(46,204,138,0.2); }
+    .version {
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-area">
+    <div class="logo-icon">🎓</div>
+    <div class="logo-title">启鸣 AI 教学平台</div>
+    <div class="logo-sub">基于 RAG 的智能课程问答系统 · Demo</div>
+  </div>
+
+  <div class="cards">
+    <a href="student.html" class="card student">
+      <div class="card-icon">🧑‍🎓</div>
+      <div class="card-label">Student</div>
+      <div class="card-title">学生端</div>
+      <div class="card-desc">提问、检索课程知识库，获取 AI 解答</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="teacher.html" class="card teacher">
+      <div class="card-icon">👩‍🏫</div>
+      <div class="card-label">Teacher</div>
+      <div class="card-title">教师端</div>
+      <div class="card-desc">上传课程资料，管理知识库文档</div>
+      <div class="card-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="version">版本号：1.0.0-demo · Powered by Dify + DeepSeek</div>
+
+</body>
+</html>

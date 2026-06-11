@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>启鸣 · 知识库管理</title>
+  <link rel="stylesheet" href="teacher.css" />
+</head>
+<body>
+
+  <!-- ── 密码锁屏 ── -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-logo">🔐</div>
+      <div class="lock-title">教师端入口</div>
+      <div class="lock-sub">请使用教师密码登录</div>
+
+      <div class="lock-label">访问密码</div>
+      <input
+        type="password"
+        id="pwd-input"
+        class="lock-input"
+        placeholder="请输入密码"
+        autocomplete="off"
+      />
+      <div class="lock-error" id="pwd-error"></div>
+
+      <button class="lock-btn" onclick="tryUnlock()">进入知识库管理</button>
+      <div class="lock-version">版本号：1.0.0-demo</div>
+    </div>
+  </div>
+
+  <!-- ── 主页面 ── -->
+  <div class="main-page" id="main-page">
+
+    <!-- 顶部导航 -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <a href="index.html" class="back-btn" title="返回">‹</a>
+        <span class="top-bar-title">知识库管理</span>
+        <span class="top-bar-badge">教师端</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button
+          onclick="loadDocuments()"
+          style="padding:7px 16px;border:1px solid rgba(107,94,255,0.2);border-radius:20px;background:transparent;font-size:13px;color:#6B5EFF;cursor:pointer;font-family:inherit;"
+        >↻ 刷新列表</button>
+      </div>
+    </div>
+
+    <!-- 内容区 -->
+    <div class="content">
+
+      <!-- 统计卡片 -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">文档总数</div>
+          <div class="stat-value purple" id="stat-total">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">已就绪（可检索）</div>
+          <div class="stat-value green" id="stat-ready">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">处理中</div>
+          <div class="stat-value" id="stat-processing">—</div>
+        </div>
+      </div>
+
+      <!-- 上传区 -->
+      <div class="section-title">📤 上传课程资料</div>
+
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-icon">☁️</div>
+        <div class="upload-title">拖拽文件到此处，或点击选择文件</div>
+        <div class="upload-sub">上传后自动构建知识库索引，学生端即可检索</div>
+        <div class="upload-types">
+          <span class="type-tag">PDF</span>
+          <span class="type-tag">Word</span>
+          <span class="type-tag">PPT</span>
+          <span class="type-tag">TXT</span>
+          <span class="type-tag">Markdown</span>
+        </div>
+      </div>
+
+      <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.xlsx,.csv" />
+
+      <!-- 上传进度队列 -->
+      <div id="upload-queue" class="upload-queue" style="display:none;"></div>
+
+      <!-- 文档列表 -->
+      <div class="section-title">📚 已上传文档</div>
+
+      <div class="doc-list">
+        <div class="doc-list-header">
+          <div>文件名</div>
+          <div>内容量</div>
+          <div>状态</div>
+          <div style="text-align:right">操作</div>
+        </div>
+        <div id="doc-list-body">
+          <div class="doc-list-empty">请先通过密码登录以加载文档列表</div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-page -->
+
+  <script src="teacher.js"></script>
+</body>
+</html>
